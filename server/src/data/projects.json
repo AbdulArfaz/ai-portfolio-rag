@@ -1,0 +1,92 @@
+[
+  {
+    "id": "social-scheduler",
+    "name": "Social Media Automation SaaS",
+    "category": "AI-powered SaaS",
+    "description": "A MERN stack application for social media automation using AI.",
+    "technologies": [
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "Gemini API",
+      "Replicate",
+      "Zernio",
+      "Cloudinary",
+      "Multer",
+      "node-cron"
+    ],
+    "features": [
+      "AI-powered caption generation",
+      "Social media scheduling",
+      "Automated publishing",
+      "AI image generation"
+    ]
+  },
+  {
+    "id": "rankify-ai",
+    "name": "Rankify AI - SEO Tracker",
+    "category": "AI-powered SEO SaaS",
+    "description": "An AI-powered SEO platform for keyword monitoring and SEO report generation.",
+    "technologies": [
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "Gemini AI",
+      "Browserbase"
+    ],
+    "features": [
+      "Keyword monitoring",
+      "AI SEO report generation",
+      "Rank tracking"
+    ]
+  },
+  {
+    "id": "pdf-rag",
+    "name": "PDF RAG Chatbot",
+    "category": "AI / RAG",
+    "description": "A chatbot that answers questions using uploaded PDF documents.",
+    "technologies": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "LangChain",
+      "Qdrant",
+      "Xenova",
+      "Gemini API",
+      "unpdf"
+    ],
+    "features": [
+      "PDF upload",
+      "Text extraction",
+      "Vector embeddings",
+      "Semantic search",
+      "AI-powered answers"
+    ]
+  },
+  {
+    "id": "youtube-rag",
+    "name": "YouTube RAG Chatbot",
+    "category": "AI / RAG",
+    "description": "A conversational chatbot that answers questions based on YouTube video transcripts.",
+    "technologies": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "LangChain",
+      "LangGraph",
+      "PostgreSQL",
+      "pgvector",
+      "Xenova",
+      "Gemini API"
+    ],
+    "features": [
+      "YouTube transcript extraction",
+      "Text embeddings",
+      "Vector similarity search",
+      "Conversational AI",
+      "Conversation memory"
+    ]
+  }
+]

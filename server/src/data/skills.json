@@ -1,0 +1,40 @@
+{
+  "frontend": [
+    "React.js",
+    "JavaScript",
+    "HTML5",
+    "CSS3",
+    "Tailwind CSS",
+    "Zustand"
+  ],
+  "backend": [
+    "Node.js",
+    "Express.js",
+    "REST APIs",
+    "JWT Authentication",
+    "Cron Jobs"
+  ],
+  "databases": [
+    "MongoDB",
+    "PostgreSQL",
+    "Qdrant",
+    "pgvector"
+  ],
+  "aiAndRag": [
+    "LangChain.js",
+    "LangGraph",
+    "Retrieval-Augmented Generation",
+    "Embeddings",
+    "Gemini API",
+    "Hugging Face Transformers"
+  ],
+  "toolsAndPlatforms": [
+    "Git",
+    "GitHub",
+    "Postman",
+    "VS Code",
+    "Vercel",
+    "Render",
+    "Cloudinary"
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "organization": "Assam Electronics Development Corporation Ltd. (AMTRON)",
+    "position": "Industrial Training Intern",
+    "department": "Education & Training Center",
+    "location": "Guwahati, Assam",
+    "startDate": "January 2025",
+    "endDate": "June 2025",
+    "duration": "6 Months",
+    "project": "Online Car Rental Application",
+    "description": "Completed a six-month industrial training program focused on developing an Online Car Rental application.",
+    "responsibilities": [
+      "Worked on car listing functionality.",
+      "Worked on booking-related functionality.",
+      "Worked on backend APIs.",
+      "Worked on image management workflows."
+    ]
+  }
+]
