@@ -29,7 +29,6 @@ const suggestedQuestions = [
   "Tell me about his AI experience",
 ];
 
-// Markdown styling for AI responses
 const markdownComponents = {
   p: ({ children }) => (
     <p className="mb-2 last:mb-0">{children}</p>
@@ -112,25 +111,35 @@ const PortfolioChatbot = () => {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
-
   const [messages, setMessages] = useState([welcomeMessage]);
 
-  const messagesEndRef = useRef(null);
+  const messagesContainerRef = useRef(null);
   const inputRef = useRef(null);
 
+  // Scroll only the chatbot messages container
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: "smooth",
-    });
+    const container = messagesContainerRef.current;
+
+    if (container) {
+      container.scrollTo({
+        top: container.scrollHeight,
+        behavior: "smooth",
+      });
+    }
   }, [messages, loading]);
 
+  // Focus input when chatbot opens
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 200);
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+      }, 200);
+
+      return () => clearTimeout(timer);
     }
   }, [isOpen]);
 
-  // Reset conversation after confirmation
+  // Reset conversation
   const resetChat = () => {
     setMessages([welcomeMessage]);
     setInput("");
@@ -197,6 +206,7 @@ const PortfolioChatbot = () => {
 
   return (
     <>
+   
       <motion.button
         type="button"
         onClick={() => setIsOpen((previous) => !previous)}
@@ -242,10 +252,10 @@ const PortfolioChatbot = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-24 right-3 z-100 flex h-[min(700px,calc(100dvh-120px))] w-[min(480px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#151719] shadow-[0_20px_80px_rgba(0,0,0,0.65)] sm:right-6"
+            className="fixed bottom-24 left-1/2 z-100 flex h-[min(780px,calc(100dvh-120px))] w-[min(560px,calc(100vw-24px))] -translate-x-1/2 flex-col overflow-hidden overscroll-none rounded-2xl border border-white/10 bg-[#151719] shadow-[0_20px_80px_rgba(0,0,0,0.65)] sm:bottom-6 sm:h-[min(780px,calc(100dvh-48px))]"
           >
-         
-            <div className="relative overflow-hidden border-b border-white/10 bg-[#1c2024] px-5 py-5">
+            {/* Header */}
+            <div className="relative shrink-0 overflow-hidden border-b border-white/10 bg-[#1c2024] px-5 py-5">
               <div className="absolute -right-10 -top-16 h-36 w-36 rounded-full bg-blue-500/20 blur-3xl" />
 
               <div className="relative flex items-center justify-between gap-3">
@@ -292,8 +302,11 @@ const PortfolioChatbot = () => {
               </div>
             </div>
 
-    
-            <div className="flex-1 space-y-6 overflow-y-auto px-5 py-6 scrollbar-thin [scrollbar-color:#374151_transparent]">
+           
+            <div
+              ref={messagesContainerRef}
+              className="min-h-0 flex-1 space-y-6 overflow-x-hidden overflow-y-auto overscroll-contain px-5 py-6 scrollbar-thin [scrollbar-color:#374151_transparent]"
+            >
               <div className="flex items-center justify-center gap-2 text-[10px] uppercase tracking-[2px] text-gray-600">
                 <Sparkles size={13} />
                 Powered by AI & RAG
@@ -364,13 +377,11 @@ const PortfolioChatbot = () => {
                   </div>
                 </div>
               )}
-
-              <div ref={messagesEndRef} />
             </div>
 
-
+   
             {messages.length === 1 && !loading && (
-              <div className="border-t border-white/5 px-5 py-4">
+              <div className="shrink-0 border-t border-white/5 px-5 py-4">
                 <p className="mb-3 text-[11px] font-medium tracking-wide text-gray-500">
                   TRY ASKING
                 </p>
@@ -390,10 +401,10 @@ const PortfolioChatbot = () => {
               </div>
             )}
 
-
+          
             <form
               onSubmit={handleSubmit}
-              className="border-t border-white/10 bg-[#191d20] p-4"
+              className="shrink-0 border-t border-white/10 bg-[#191d20] p-4"
             >
               <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#24292d] px-4 py-3 transition focus-within:border-blue-400/50">
                 <input
@@ -421,7 +432,7 @@ const PortfolioChatbot = () => {
               </p>
             </form>
 
-
+        
             <AnimatePresence>
               {showResetConfirm && (
                 <motion.div
