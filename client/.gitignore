@@ -7,18 +7,29 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Dependency directories
+node_modules/
+client/node_modules/
+server/node_modules/
+playground-1.mongodb.js
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Production / Build outputs
+client/dist/
+client/dist-ssr/
+server/dist/
+
+# Environment variables & local configuration
+.env
+client/.env
+client/.env.local
+server/.env
+
+# Editor and OS files
+.vscode/
+.idea/
 .DS_Store
 *.suo
-*.ntvs*
+.ntvs
 *.njsproj
 *.sln
-*.sw?
+*.swp
