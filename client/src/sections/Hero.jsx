@@ -20,7 +20,6 @@ const Hero = () => {
       id="home"
       className="relative min-h-screen overflow-hidden bg-[#151719] px-6 pb-10 pt-18 text-white sm:px-10 lg:px-16"
     >
-  
       <div className="pointer-events-none absolute -right-40 top-20 h-112.5 w-112.5 rounded-full bg-blue-500/[0.07] blur-[130px]" />
 
       <div className="pointer-events-none absolute -left-40 bottom-0 h-87.5 w-87.5 rounded-full bg-purple-500/6 blur-[120px]" />
@@ -38,15 +37,12 @@ const Hero = () => {
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-20 md:grid-cols-2 lg:gap-24">
-
-       
         <motion.div
           initial={{ opacity: 0, x: -35 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
           className="relative z-10"
         >
-        
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/4 px-4 py-2 text-sm text-gray-300">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -55,7 +51,6 @@ const Hero = () => {
             Open to Opportunities
           </div>
 
-      
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-[#F59E0B]">
             <Sparkles size={16} />
             Hello, I'm
@@ -71,32 +66,26 @@ const Hero = () => {
             Full Stack MERN Developer
           </h2>
           <p className="mt-3 text-sm font-medium tracking-wide text-[#93C5FD] sm:text-base">
-  RAG Systems <span className="text-gray-500">·</span>{" "}
-  AI-Powered Applications <span className="text-gray-500">·</span>{" "}
-  Generative AI
-</p>
+            RAG Systems <span className="text-gray-500">·</span> AI-Powered
+            Applications <span className="text-gray-500">·</span> Generative AI
+          </p>
 
           <p className="mt-5 text-base italic text-gray-300">
             Building intelligent digital experiences.
           </p>
 
-         
           <p className="mt-4 max-w-xl text-base leading-8 text-gray-400">
             I build modern web applications and AI-powered solutions using the
             MERN stack. Passionate about Generative AI, RAG systems, and
             creating useful digital products.
           </p>
 
-       
           <div className="mt-5 flex items-center gap-2 text-sm text-gray-400">
             <MapPin size={17} className="text-[#F59E0B]" />
             India
           </div>
 
-     
           <div className="mt-8 flex flex-wrap gap-3">
-
-           
             <a
               href="#projects"
               className="group inline-flex items-center gap-3 rounded-xl bg-[#e8edf5] px-5 py-4 font-semibold text-[#111318] transition-all duration-300 hover:-translate-y-1 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] active:translate-y-0"
@@ -108,7 +97,6 @@ const Hero = () => {
               />
             </a>
 
-          
             <a
               href="#contact"
               className="inline-flex items-center gap-3 rounded-xl border border-white/15 px-5 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] active:translate-y-0"
@@ -117,7 +105,6 @@ const Hero = () => {
               <ArrowUpRight size={19} />
             </a>
 
-       
             <a
               href={cvFile}
               download="Abdul-Arfaz-CV.pdf"
@@ -132,8 +119,6 @@ const Hero = () => {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
-
-        
             <div className="rounded-xl border border-white/10 bg-white/[0.035] px-5 py-3 backdrop-blur-sm">
               <p className="text-3xl font-bold leading-none text-[#F59E0B]">
                 8+
@@ -143,7 +128,6 @@ const Hero = () => {
               </p>
             </div>
 
-          
             <div className="flex items-center gap-3">
               <a
                 href="https://github.com/AbdulArfaz"
@@ -168,10 +152,7 @@ const Hero = () => {
           </div>
         </motion.div>
 
-       
         <div className="relative mx-auto w-full max-w-97.5 perspective:distant md:ml-auto">
-
-        
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -204,7 +185,6 @@ const Hero = () => {
             </div>
           </motion.div>
 
-        
           <motion.div
             animate={{
               x: [0, -12, 5, 0],
@@ -231,7 +211,6 @@ const Hero = () => {
             </div>
           </motion.div>
 
-        
           <motion.div
             animate={{
               x: [0, 12, -5, 0],
@@ -288,7 +267,6 @@ const Hero = () => {
         </div>
       </div>
 
-  
       <a
         href="#about"
         className="relative mx-auto mt-12 flex w-fit items-center gap-3 text-xs uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-white"

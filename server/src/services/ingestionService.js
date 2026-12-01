@@ -38,17 +38,13 @@ export const ingestPortfolioData = async () => {
       });
     }
 
-
-    const projectsPath = new URL(
-      "../data/projects.json",
-      import.meta.url
-    );
+    const projectsPath = new URL("../data/projects.json", import.meta.url);
 
     const rawProjects = await readFile(projectsPath, "utf-8");
     const projects = JSON.parse(rawProjects);
 
     for (const project of projects) {
-     const text = `
+      const text = `
 Project Name: ${project.name}
 Category: ${project.category}
 Description: ${project.description}
@@ -72,18 +68,17 @@ Live Demo: ${project.liveUrl || "Not available"}
       });
     }
 
-   await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
-  field_name: "source",
-  field_schema: "keyword",
-  wait: true,
-});
+    await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
+      field_name: "source",
+      field_schema: "keyword",
+      wait: true,
+    });
 
-await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
-  field_name: "category",
-  field_schema: "keyword",
-  wait: true,
-});
-
+    await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
+      field_name: "category",
+      field_schema: "keyword",
+      wait: true,
+    });
 
     await qdrantClient.delete(COLLECTION_NAME, {
       filter: {
@@ -105,7 +100,6 @@ await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
       wait: true,
     });
 
-
     await qdrantClient.upsert(COLLECTION_NAME, {
       wait: true,
       points,
@@ -113,7 +107,6 @@ await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
 
     console.log(`${points.length} portfolio documents stored.`);
     console.log("Portfolio ingestion completed!");
-
   } catch (error) {
     console.error("Portfolio ingestion failed:", error);
     throw error;

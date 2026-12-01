@@ -132,15 +132,8 @@ const skillGroups = [
   {
     title: "Frontend Development",
     icon: Code2,
-    description:
-      "Building responsive and interactive user interfaces.",
-    skills: [
-      "JavaScript",
-      "React.js",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-    ],
+    description: "Building responsive and interactive user interfaces.",
+    skills: ["JavaScript", "React.js", "HTML5", "CSS3", "Tailwind CSS"],
     color: "from-blue-500/20",
   },
   {
@@ -163,20 +156,13 @@ const skillGroups = [
     icon: Database,
     description:
       "Managing application data and vector-based retrieval systems.",
-    skills: [
-      "MongoDB",
-      "Mongoose",
-      "PostgreSQL",
-      "pgvector",
-      "Qdrant",
-    ],
+    skills: ["MongoDB", "Mongoose", "PostgreSQL", "pgvector", "Qdrant"],
     color: "from-purple-500/20",
   },
   {
     title: "AI & RAG Development",
     icon: BrainCircuit,
-    description:
-      "Integrating LLMs and building AI-powered applications.",
+    description: "Integrating LLMs and building AI-powered applications.",
     skills: [
       "LangChain.js",
       "LangGraph",
@@ -190,17 +176,8 @@ const skillGroups = [
   {
     title: "Tools & Deployment",
     icon: Wrench,
-    description:
-      "Development workflows, testing and deployment.",
-    skills: [
-      "Git",
-      "GitHub",
-      "npm",
-      "Postman",
-      "VS Code",
-      "Vercel",
-      "Render",
-    ],
+    description: "Development workflows, testing and deployment.",
+    skills: ["Git", "GitHub", "npm", "Postman", "VS Code", "Vercel", "Render"],
     color: "from-cyan-500/20",
   },
 ];
@@ -236,18 +213,13 @@ function FloatingTablet({ tech, index }) {
   );
 }
 
-
 function FloatingZone({ technologies, className = "" }) {
   return (
     <div
       className={`relative z-10 grid grid-cols-2 items-center gap-x-2 gap-y-2 sm:grid-cols-4 sm:gap-x-5 ${className}`}
     >
       {technologies.map((tech, index) => (
-        <FloatingTablet
-          key={tech.name}
-          tech={tech}
-          index={index}
-        />
+        <FloatingTablet key={tech.name} tech={tech} index={index} />
       ))}
     </div>
   );
@@ -259,7 +231,6 @@ export default function Skills() {
       id="skills"
       className="relative overflow-hidden bg-[#151719] px-5 py-20 sm:px-8 lg:px-16"
     >
-   
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-[10%] top-[15%] h-72 w-72 rounded-full bg-blue-500/6 blur-[120px]" />
 
@@ -269,7 +240,6 @@ export default function Skills() {
       </div>
 
       <div className="relative mx-auto max-w-7xl">
-
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -283,25 +253,16 @@ export default function Skills() {
           </div>
 
           <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Skills &{" "}
-            <span className="text-orange-400">
-              Technologies
-            </span>
+            Skills & <span className="text-orange-400">Technologies</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
-            Technologies and tools I use to build full-stack
-            applications, intelligent systems and AI-powered
-            digital experiences.
+            Technologies and tools I use to build full-stack applications,
+            intelligent systems and AI-powered digital experiences.
           </p>
         </motion.div>
 
-        
-        <FloatingZone
-          technologies={topTech}
-          className="mb-8 mt-8"
-        />
-
+        <FloatingZone technologies={topTech} className="mb-8 mt-8" />
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {skillGroups.map((group, index) => {
@@ -348,11 +309,7 @@ export default function Skills() {
           })}
         </div>
 
-        <FloatingZone
-          technologies={bottomTech}
-          className="mt-10"
-        />
-
+        <FloatingZone technologies={bottomTech} className="mt-10" />
       </div>
     </section>
   );

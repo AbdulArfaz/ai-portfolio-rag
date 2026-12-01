@@ -28,8 +28,7 @@ const projects = [
     ],
     technologies: ["React", "Node.js", "Express", "MongoDB", "JWT"],
     live: "https://doctor-appointment-swart-one.vercel.app",
-    github:
-      "https://github.com/AbdulArfaz/Doctor-Appointment-Booking-System",
+    github: "https://github.com/AbdulArfaz/Doctor-Appointment-Booking-System",
     icon: Stethoscope,
     accent: "#34D399",
     label: "Healthcare",
@@ -47,10 +46,16 @@ const projects = [
       "Replicate AI image generation",
       "Automated scheduling with Zernio",
     ],
-    technologies: ["React", "Node.js", "MongoDB", "Gemini", "Replicate", "Zernio"],
+    technologies: [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Gemini",
+      "Replicate",
+      "Zernio",
+    ],
     live: "https://social-media-automation-using-ai-bice.vercel.app",
-    github:
-      "https://github.com/AbdulArfaz/Social-Media-Automation-using-AI",
+    github: "https://github.com/AbdulArfaz/Social-Media-Automation-using-AI",
     icon: Share2,
     accent: "#A78BFA",
     label: "AI Automation",
@@ -88,7 +93,13 @@ const projects = [
       "Semantic search with PostgreSQL pgvector",
       "LangGraph-powered AI agent",
     ],
-    technologies: ["React", "LangChain.js", "LangGraph", "Gemini", "PostgreSQL"],
+    technologies: [
+      "React",
+      "LangChain.js",
+      "LangGraph",
+      "Gemini",
+      "PostgreSQL",
+    ],
     live: "https://rag-ai-chat-with-yt.vercel.app",
     github: "https://github.com/AbdulArfaz/youtube-rag-chatbot",
     icon: FaYoutube,
@@ -108,7 +119,14 @@ const projects = [
       "Gemini-powered SEO reports",
       "Keyword tracking with scheduled updates",
     ],
-    technologies: ["React", "Node.js", "MongoDB", "Gemini", "Serper API", "Cron"],
+    technologies: [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Gemini",
+      "Serper API",
+      "Cron",
+    ],
     live: "https://rankify-ai-seo.vercel.app",
     github: "https://github.com/AbdulArfaz/Rankify-AI-SEO",
     icon: TrendingUp,
@@ -128,7 +146,14 @@ const projects = [
       "Local Xenova embedding pipeline",
       "Qdrant vector similarity search",
     ],
-    technologies: ["React", "Node.js", "LangChain", "Xenova", "Qdrant", "Gemini"],
+    technologies: [
+      "React",
+      "Node.js",
+      "LangChain",
+      "Xenova",
+      "Qdrant",
+      "Gemini",
+    ],
     live: "https://pdf-rag-chatbot-wine.vercel.app/",
     github: "https://github.com/AbdulArfaz/pdf-rag-chatbot",
     icon: FileText,
@@ -285,12 +310,10 @@ const Projects = () => {
       id="projects"
       className="relative overflow-hidden bg-[#151719] px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
     >
-   
       <div className="pointer-events-none absolute -left-37.5 top-40 h-80 w-80 rounded-full bg-blue-500/4 blur-[110px]" />
       <div className="pointer-events-none absolute bottom-20 -right-37.5 h-80 w-80 rounded-full bg-purple-500/4 blur-[110px]" />
 
       <div className="relative mx-auto max-w-7xl">
-       
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -324,14 +347,9 @@ const Projects = () => {
           </div>
         </motion.div>
 
-       
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-            />
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
       </div>

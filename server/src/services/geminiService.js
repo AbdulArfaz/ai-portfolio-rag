@@ -2,9 +2,7 @@ import ai from "../config/gemini.js";
 
 export const generateAIResponse = async (query, context) => {
   try {
-    const portfolioContext = context
-      .map((item) => item.text)
-      .join("\n\n");
+    const portfolioContext = context.map((item) => item.text).join("\n\n");
 
     const prompt = `
 You are the official AI assistant for Abdul Arfaz's developer portfolio.
@@ -56,7 +54,6 @@ ${query}
     });
 
     return response.text;
-
   } catch (error) {
     console.error("Gemini response generation failed:", error);
     throw error;

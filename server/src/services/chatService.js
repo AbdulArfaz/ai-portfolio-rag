@@ -3,9 +3,7 @@ import { generateAIResponse } from "./geminiService.js";
 
 export const askPortfolioQuestion = async (query) => {
   try {
-
     const context = await retrievePortfolioData(query);
-
 
     if (!context || context.length === 0) {
       return {

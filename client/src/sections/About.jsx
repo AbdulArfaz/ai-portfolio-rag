@@ -50,7 +50,6 @@ const About = () => {
       id="about"
       className="relative overflow-hidden bg-[#151719] px-6 pt-12 pb-24 text-white sm:px-10 lg:px-16"
     >
- 
       <div className="pointer-events-none absolute -left-40 top-20 h-87.5 w-87.5 rounded-full bg-blue-500/5 blur-[120px]" />
 
       <div
@@ -65,7 +64,6 @@ const About = () => {
       />
 
       <div className="relative mx-auto max-w-7xl">
-
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,13 +81,12 @@ const About = () => {
           </h2>
 
           <p className="mt-5 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg">
-            A little introduction about my journey, background,
-            and passion for building technology.
+            A little introduction about my journey, background, and passion for
+            building technology.
           </p>
         </motion.div>
 
         <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-  
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -103,36 +100,34 @@ const About = () => {
             <h3 className="text-2xl font-bold leading-snug sm:text-3xl">
               Turning ideas into
               <span className="text-[#a9bedc]">
-                {" "}meaningful digital experiences.
+                {" "}
+                meaningful digital experiences.
               </span>
             </h3>
 
             <div className="mt-7 space-y-5 text-base leading-8 text-gray-400">
               <p>
-                I'm Abdul Arfaz, a Full Stack Developer with a
-                Master of Computer Applications (MCA) degree
-                from Cotton University and a Bachelor's degree
-                in Information Technology from B. Barooah College.
+                I'm Abdul Arfaz, a Full Stack Developer with a Master of
+                Computer Applications (MCA) degree from Cotton University and a
+                Bachelor's degree in Information Technology from B. Barooah
+                College.
               </p>
 
               <p>
-                I enjoy building modern web applications using
-                the MERN stack and exploring how Artificial
-                Intelligence can make digital products smarter
-                and more useful.
+                I enjoy building modern web applications using the MERN stack
+                and exploring how Artificial Intelligence can make digital
+                products smarter and more useful.
               </p>
 
               <p>
-                My interests include Generative AI, Retrieval
-                Augmented Generation (RAG), AI-powered SaaS
-                applications, and developing practical solutions
-                to real-world problems.
+                My interests include Generative AI, Retrieval Augmented
+                Generation (RAG), AI-powered SaaS applications, and developing
+                practical solutions to real-world problems.
               </p>
 
               <p>
-                I believe in continuous learning, writing
-                maintainable code, and turning concepts into
-                working applications.
+                I believe in continuous learning, writing maintainable code, and
+                turning concepts into working applications.
               </p>
             </div>
 
@@ -147,7 +142,6 @@ const About = () => {
               />
             </a>
           </motion.div>
-
 
           <motion.div
             initial={{ opacity: 0, x: 30 }}
@@ -173,9 +167,7 @@ const About = () => {
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-lg font-bold text-white">
-                      {item.title}
-                    </p>
+                    <p className="text-lg font-bold text-white">{item.title}</p>
 
                     <p className="mt-1 text-sm text-gray-300">
                       {item.subtitle}
@@ -196,7 +188,6 @@ const About = () => {
               );
             })}
 
-  
             <motion.div
               whileHover={{ x: 6, scale: 1.015 }}
               transition={{ duration: 0.25 }}
@@ -207,15 +198,10 @@ const About = () => {
                   Professional Experience
                 </p>
 
-                <BriefcaseBusiness
-                  size={20}
-                  className="text-gray-300"
-                />
+                <BriefcaseBusiness size={20} className="text-gray-300" />
               </div>
 
-              <h4 className="mt-5 text-xl font-bold">
-                AMTRON
-              </h4>
+              <h4 className="mt-5 text-xl font-bold">AMTRON</h4>
 
               <p className="mt-2 text-sm text-gray-400">
                 Industrial Training Intern

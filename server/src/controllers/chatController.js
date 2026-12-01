@@ -17,7 +17,6 @@ export const chatWithPortfolio = async (req, res) => {
       success: true,
       data: result,
     });
-
   } catch (error) {
     console.error("Chat controller error:", error);
 

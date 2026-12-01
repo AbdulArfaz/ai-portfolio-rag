@@ -1,11 +1,11 @@
 import express from "express";
 
 import {
-    fetchAbout,
-    fetchEducation,
-    fetchSkills,
-    fetchExperience,
-    fetchProjects
+  fetchAbout,
+  fetchEducation,
+  fetchSkills,
+  fetchExperience,
+  fetchProjects,
 } from "../controllers/portfolioController.js";
 
 const router = express.Router();

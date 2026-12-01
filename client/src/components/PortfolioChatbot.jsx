@@ -13,8 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const welcomeMessage = {
   role: "assistant",
@@ -120,7 +119,6 @@ const PortfolioChatbot = () => {
 
   return (
     <>
-
       <motion.button
         type="button"
         onClick={() => setIsOpen((previous) => !previous)}
@@ -226,9 +224,7 @@ const PortfolioChatbot = () => {
                 <div
                   key={index}
                   className={`flex gap-3 ${
-                    message.role === "user"
-                      ? "justify-end"
-                      : "justify-start"
+                    message.role === "user" ? "justify-end" : "justify-start"
                   }`}
                 >
                   {message.role === "assistant" && (
@@ -277,9 +273,7 @@ const PortfolioChatbot = () => {
                       size={17}
                       className="animate-spin text-blue-400"
                     />
-                    <span className="text-sm text-gray-400">
-                      Thinking...
-                    </span>
+                    <span className="text-sm text-gray-400">Thinking...</span>
                   </div>
                 </div>
               )}

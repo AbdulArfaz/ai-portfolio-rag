@@ -1,12 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import emailjs from "@emailjs/browser";
-import {
-  ArrowUpRight,
-  Mail,
-  Send,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight, Mail, Send, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { toast } from "sonner";
 
@@ -66,12 +61,9 @@ const Contact = () => {
         subject: "",
         message: "",
       });
-
     } catch (error) {
       console.error("EmailJS Error:", error);
-      toast.error(
-        "Message could not be sent. Please try again."
-      );
+      toast.error("Message could not be sent. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -100,14 +92,11 @@ const Contact = () => {
       id="contact"
       className="relative overflow-hidden bg-[#151719] px-5 py-28 sm:px-8 lg:px-16"
     >
-
       <div className="pointer-events-none absolute -left-40 top-20 h-125 w-125 rounded-full bg-emerald-500/15 blur-[140px]" />
 
       <div className="pointer-events-none absolute -right-40 bottom-0 h-125 w-125 rounded-full bg-blue-500/15 blur-[140px]" />
 
       <div className="relative mx-auto max-w-7xl">
-
-  
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -127,15 +116,13 @@ const Contact = () => {
           </h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-sm font-medium leading-8 text-gray-300 sm:text-base">
-            Have an idea, an opportunity, or a project in mind?
-            I'd love to connect, discuss ideas, and explore how we
-            can create something meaningful together.
+            Have an idea, an opportunity, or a project in mind? I'd love to
+            connect, discuss ideas, and explore how we can create something
+            meaningful together.
           </p>
         </motion.div>
 
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-
-      
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -143,13 +130,11 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-emerald-400/30 bg-linear-to-br from-emerald-500/35 via-emerald-950/40 to-[#151719] p-7 shadow-[0_0_55px_rgba(16,185,129,0.10)] sm:p-9"
           >
-       
             <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-emerald-400/20 blur-[100px]" />
 
             <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-green-500/15 blur-[100px]" />
 
             <div className="relative z-10">
-
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-300/30 bg-emerald-400/15 text-emerald-200 shadow-[0_0_25px_rgba(16,185,129,0.12)]">
                 <Mail size={24} />
               </span>
@@ -160,11 +145,10 @@ const Contact = () => {
 
               <p className="mt-5 text-sm font-medium leading-8 text-gray-300">
                 I'm open to entry-level opportunities, internships,
-                collaborations, and interesting projects involving
-                full-stack development and AI integration.
+                collaborations, and interesting projects involving full-stack
+                development and AI integration.
               </p>
 
-     
               <a
                 href="mailto:lebronjamesuno23@gmail.com"
                 className="mt-7 flex items-center gap-3 rounded-2xl border border-emerald-300/20 bg-emerald-950/30 p-4 transition-all duration-300 hover:border-emerald-300/50 hover:bg-emerald-400/10"
@@ -178,7 +162,6 @@ const Contact = () => {
                 <ArrowUpRight size={19} className="shrink-0 text-emerald-200" />
               </a>
 
-  
               <div className="mt-8 space-y-4">
                 {contactLinks.map((item, index) => (
                   <a
@@ -189,7 +172,6 @@ const Contact = () => {
                     className="group flex items-center justify-between rounded-2xl border border-emerald-300/15 bg-emerald-950/25 p-4 transition-all duration-300 hover:border-emerald-300/40 hover:bg-emerald-400/10"
                   >
                     <div className="flex items-center gap-4">
-
                       <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-300/15 bg-emerald-400/10 text-emerald-200 transition-all group-hover:scale-105 group-hover:bg-emerald-400/20">
                         <item.icon size={22} />
                       </span>
@@ -229,7 +211,6 @@ const Contact = () => {
             </div>
           </motion.div>
 
-    
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, x: 30 }}
@@ -238,13 +219,11 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             className="relative overflow-hidden rounded-3xl border border-blue-400/30 bg-linear-to-br from-blue-500/35 via-blue-950/40 to-[#151719] p-7 shadow-[0_0_55px_rgba(59,130,246,0.10)] sm:p-9"
           >
-
             <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-blue-400/20 blur-[100px]" />
 
             <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-indigo-500/15 blur-[100px]" />
 
             <div className="relative z-10">
-
               <h3 className="text-3xl font-extrabold tracking-tight text-white">
                 Send me a message
               </h3>
@@ -253,9 +232,7 @@ const Contact = () => {
                 Fill in the details below and let's start a conversation.
               </p>
 
- 
               <div className="mt-9 grid gap-5 sm:grid-cols-2">
-
                 <div>
                   <label className="mb-3 block text-sm font-bold text-gray-200">
                     Your Name
@@ -305,7 +282,6 @@ const Contact = () => {
                 />
               </div>
 
-  
               <div className="mt-6">
                 <label className="mb-3 block text-sm font-bold text-gray-200">
                   Message
@@ -339,10 +315,8 @@ const Contact = () => {
                   </>
                 )}
               </button>
-
             </div>
           </motion.form>
-
         </div>
       </div>
     </section>

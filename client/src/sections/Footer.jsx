@@ -1,9 +1,5 @@
 import { motion } from "motion/react";
-import {
-  ArrowUpRight,
-  ArrowUp,
-  Heart,
-} from "lucide-react";
+import { ArrowUpRight, ArrowUp, Heart } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const Footer = () => {
@@ -17,25 +13,17 @@ const Footer = () => {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/8 bg-[#111416] px-5 pt-16 sm:px-8 lg:px-16">
-
-  
       <div className="pointer-events-none absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-blue-500/8 blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl">
-
-   
         <div className="grid gap-12 border-b border-white/8 pb-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr]">
-
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <a
-              href="#home"
-              className="inline-flex items-center gap-3"
-            >
+            <a href="#home" className="inline-flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-orange-400/30 bg-linear-to-br from-orange-400/20 to-orange-600/5 text-xl font-extrabold text-orange-400">
                 AA.
               </span>
@@ -47,17 +35,14 @@ const Footer = () => {
 
             <h3 className="mt-7 max-w-sm text-2xl font-extrabold leading-snug text-white">
               Building digital experiences with{" "}
-              <span className="text-orange-400">
-                code & AI.
-              </span>
+              <span className="text-orange-400">code & AI.</span>
             </h3>
 
             <p className="mt-4 max-w-sm text-sm font-medium leading-7 text-gray-400">
-              Full Stack MERN Developer focused on creating
-              modern web applications and AI-powered solutions.
+              Full Stack MERN Developer focused on creating modern web
+              applications and AI-powered solutions.
             </p>
 
-          
             <div className="mt-7 flex items-center gap-3">
               <a
                 href="https://github.com/AbdulArfaz"
@@ -81,7 +66,6 @@ const Footer = () => {
             </div>
           </motion.div>
 
-     
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -111,7 +95,6 @@ const Footer = () => {
             </ul>
           </motion.div>
 
-      
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -139,16 +122,12 @@ const Footer = () => {
               ))}
             </ul>
           </motion.div>
-
         </div>
 
-   
         <div className="flex flex-col items-center justify-between gap-5 py-7 sm:flex-row">
-
           <p className="text-center text-xs font-medium text-gray-500 sm:text-left">
             © {new Date().getFullYear()} Abdul Arfaz. All rights reserved.
           </p>
-
 
           <a
             href="#home"
@@ -156,7 +135,6 @@ const Footer = () => {
             className="group flex items-center gap-2 text-xs font-bold text-gray-400 transition-colors hover:text-orange-400"
           >
             Back to top
-
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/4 transition-all group-hover:border-orange-400/30 group-hover:bg-orange-400/10">
               <ArrowUp
                 size={15}
@@ -164,9 +142,7 @@ const Footer = () => {
               />
             </span>
           </a>
-
         </div>
-
       </div>
     </footer>
   );

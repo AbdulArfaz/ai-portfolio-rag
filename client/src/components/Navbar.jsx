@@ -15,7 +15,6 @@ const Navbar = () => {
   return (
     <header className="relative z-50 w-full px-5 pt-7 sm:px-8 lg:px-16">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-7">
-
         {/* Logo */}
         <a href="#home" className="group flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#a9bedc]/25 bg-[#a9bedc]/[0.08] transition-all duration-300 group-hover:border-[#a9bedc]/60 group-hover:bg-[#a9bedc]/15">

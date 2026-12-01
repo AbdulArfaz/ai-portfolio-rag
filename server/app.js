@@ -11,7 +11,6 @@ app.use(cors());
 app.use(express.json());
 app.use(cookieParser());
 
-
 app.use("/api/portfolio", portfolioRoutes);
 app.use("/api/ingestion", ingestionRoutes);
 app.use("/api/chat", chatRoutes);

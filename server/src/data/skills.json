@@ -14,12 +14,7 @@
     "JWT Authentication",
     "Cron Jobs"
   ],
-  "databases": [
-    "MongoDB",
-    "PostgreSQL",
-    "Qdrant",
-    "pgvector"
-  ],
+  "databases": ["MongoDB", "PostgreSQL", "Qdrant", "pgvector"],
   "aiAndRag": [
     "LangChain.js",
     "LangGraph",
