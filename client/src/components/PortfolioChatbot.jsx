@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
+import ReactMarkdown from "react-markdown";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Bot,
@@ -8,7 +9,6 @@ import {
   Sparkles,
   MessageCircle,
   LoaderCircle,
-  RotateCcw,
   Plus,
   Trash2,
 } from "lucide-react";
@@ -28,6 +28,84 @@ const suggestedQuestions = [
   "What are his technical skills?",
   "Tell me about his AI experience",
 ];
+
+// Markdown styling for AI responses
+const markdownComponents = {
+  p: ({ children }) => (
+    <p className="mb-2 last:mb-0">{children}</p>
+  ),
+
+  strong: ({ children }) => (
+    <strong className="font-semibold text-white">{children}</strong>
+  ),
+
+  em: ({ children }) => (
+    <em className="text-gray-200">{children}</em>
+  ),
+
+  ul: ({ children }) => (
+    <ul className="my-2 list-disc space-y-1 pl-5 marker:text-blue-400">
+      {children}
+    </ul>
+  ),
+
+  ol: ({ children }) => (
+    <ol className="my-2 list-decimal space-y-1 pl-5 marker:text-blue-400">
+      {children}
+    </ol>
+  ),
+
+  li: ({ children }) => (
+    <li className="pl-1">{children}</li>
+  ),
+
+  h1: ({ children }) => (
+    <h1 className="mb-2 mt-3 text-lg font-bold text-white">{children}</h1>
+  ),
+
+  h2: ({ children }) => (
+    <h2 className="mb-2 mt-3 text-base font-bold text-white">{children}</h2>
+  ),
+
+  h3: ({ children }) => (
+    <h3 className="mb-2 mt-3 text-sm font-bold text-blue-300">{children}</h3>
+  ),
+
+  a: ({ href, children }) => (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-blue-400 underline decoration-blue-400/40 underline-offset-4 transition hover:text-blue-300"
+    >
+      {children}
+    </a>
+  ),
+
+  code: ({ className, children }) => (
+    <code
+      className={`rounded bg-black/30 px-1.5 py-0.5 text-xs text-blue-300 ${
+        className || ""
+      }`}
+    >
+      {children}
+    </code>
+  ),
+
+  pre: ({ children }) => (
+    <pre className="my-3 overflow-x-auto rounded-lg border border-white/10 bg-[#111416] p-3 text-xs leading-6">
+      {children}
+    </pre>
+  ),
+
+  blockquote: ({ children }) => (
+    <blockquote className="my-2 border-l-2 border-blue-400/60 pl-3 text-gray-400">
+      {children}
+    </blockquote>
+  ),
+
+  hr: () => <hr className="my-3 border-white/10" />,
+};
 
 const PortfolioChatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -166,7 +244,7 @@ const PortfolioChatbot = () => {
             transition={{ duration: 0.25 }}
             className="fixed bottom-24 right-3 z-100 flex h-[min(700px,calc(100dvh-120px))] w-[min(480px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#151719] shadow-[0_20px_80px_rgba(0,0,0,0.65)] sm:right-6"
           >
-            {/* Header */}
+         
             <div className="relative overflow-hidden border-b border-white/10 bg-[#1c2024] px-5 py-5">
               <div className="absolute -right-10 -top-16 h-36 w-36 rounded-full bg-blue-500/20 blur-3xl" />
 
@@ -214,6 +292,7 @@ const PortfolioChatbot = () => {
               </div>
             </div>
 
+    
             <div className="flex-1 space-y-6 overflow-y-auto px-5 py-6 scrollbar-thin [scrollbar-color:#374151_transparent]">
               <div className="flex items-center justify-center gap-2 text-[10px] uppercase tracking-[2px] text-gray-600">
                 <Sparkles size={13} />
@@ -233,7 +312,7 @@ const PortfolioChatbot = () => {
                     </div>
                   )}
 
-                  <div className="max-w-[85%]">
+                  <div className="max-w-[85%] min-w-0">
                     <div
                       className={`rounded-2xl px-4 py-3.5 text-sm leading-7 ${
                         message.role === "user"
@@ -241,9 +320,17 @@ const PortfolioChatbot = () => {
                           : "rounded-bl-sm border border-white/10 bg-[#222629] text-gray-200"
                       }`}
                     >
-                      <p className="whitespace-pre-wrap wrap-break-word">
-                        {message.content}
-                      </p>
+                      {message.role === "assistant" ? (
+                        <div className="wrap-break-word">
+                          <ReactMarkdown components={markdownComponents}>
+                            {message.content}
+                          </ReactMarkdown>
+                        </div>
+                      ) : (
+                        <p className="whitespace-pre-wrap wrap-break-word">
+                          {message.content}
+                        </p>
+                      )}
                     </div>
 
                     {message.sources?.length > 0 && (
@@ -281,6 +368,7 @@ const PortfolioChatbot = () => {
               <div ref={messagesEndRef} />
             </div>
 
+
             {messages.length === 1 && !loading && (
               <div className="border-t border-white/5 px-5 py-4">
                 <p className="mb-3 text-[11px] font-medium tracking-wide text-gray-500">
@@ -301,6 +389,7 @@ const PortfolioChatbot = () => {
                 </div>
               </div>
             )}
+
 
             <form
               onSubmit={handleSubmit}
@@ -331,6 +420,7 @@ const PortfolioChatbot = () => {
                 AI-generated responses based on Abdul's portfolio
               </p>
             </form>
+
 
             <AnimatePresence>
               {showResetConfirm && (
