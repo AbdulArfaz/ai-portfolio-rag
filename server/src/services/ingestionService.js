@@ -49,12 +49,13 @@ export const ingestPortfolioData = async () => {
     const projects = JSON.parse(rawProjects);
 
     for (const project of projects) {
-      const text = `
+     const text = `
 Project Name: ${project.name}
 Category: ${project.category}
 Description: ${project.description}
 Technologies: ${project.technologies.join(", ")}
 Features: ${project.features.join(", ")}
+Live Demo: ${project.liveUrl || "Not available"}
 `;
 
       const vector = await generateEmbedding(text);
@@ -74,6 +75,12 @@ Features: ${project.features.join(", ")}
 
    await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
   field_name: "source",
+  field_schema: "keyword",
+  wait: true,
+});
+
+await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
+  field_name: "category",
   field_schema: "keyword",
   wait: true,
 });

@@ -4,7 +4,7 @@ import { retrievePortfolioData } from "./src/services/retrievalService.js";
 
 const testRetrieval = async () => {
   try {
-    const query = "What are Abdul Arfaz's AI and RAG projects?";
+    const query = "What technologies does Abdul Arfaz know??";
 
     console.log("Searching for:", query);
 

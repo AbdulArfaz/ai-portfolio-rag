@@ -2,13 +2,14 @@
   {
     "id": "social-scheduler",
     "name": "Social Media Automation SaaS",
-    "category": "AI-powered SaaS",
-    "description": "A MERN stack application for social media automation using AI.",
+    "category": "AI-Powered SaaS",
+    "description": "An AI-powered social media automation platform that helps users generate content, create images, schedule posts, and automate publishing across social media platforms.",
     "technologies": [
       "MongoDB",
       "Express.js",
       "React.js",
       "Node.js",
+      "JavaScript",
       "Gemini API",
       "Replicate",
       "Zernio",
@@ -18,75 +19,151 @@
     ],
     "features": [
       "AI-powered caption generation",
-      "Social media scheduling",
-      "Automated publishing",
-      "AI image generation"
-    ]
+      "Social media post scheduling",
+      "Automated post publishing",
+      "AI image generation",
+      "Media uploads using Cloudinary and Multer",
+      "Scheduled task automation using node-cron",
+      "Social media platform integration using Zernio"
+    ],
+    "liveUrl": "https://social-media-automation-using-ai-bice.vercel.app/"
   },
   {
     "id": "rankify-ai",
     "name": "Rankify AI - SEO Tracker",
-    "category": "AI-powered SEO SaaS",
-    "description": "An AI-powered SEO platform for keyword monitoring and SEO report generation.",
+    "category": "AI-Powered SaaS",
+    "description": "An AI-powered SEO tracking platform designed to monitor keyword rankings, track SEO performance, and generate AI-driven SEO reports.",
     "technologies": [
       "MongoDB",
       "Express.js",
       "React.js",
       "Node.js",
+      "JavaScript",
       "Gemini AI",
-      "Browserbase"
+      "Browserbase",
+      "REST APIs",
+      "JWT Authentication"
     ],
     "features": [
       "Keyword monitoring",
-      "AI SEO report generation",
-      "Rank tracking"
-    ]
+      "Keyword rank tracking",
+      "AI-powered SEO report generation",
+      "Automated browser-based data collection using Browserbase",
+      "SEO performance monitoring",
+      "Secure user authentication"
+    ],
+    "liveUrl": "https://rankify-ai-seo.vercel.app"
   },
   {
     "id": "pdf-rag",
     "name": "PDF RAG Chatbot",
     "category": "AI / RAG",
-    "description": "A chatbot that answers questions using uploaded PDF documents.",
+    "description": "A Retrieval-Augmented Generation chatbot that allows users to upload PDF documents and ask questions based on their content. It extracts text, generates embeddings, performs semantic search, and generates contextual AI responses.",
     "technologies": [
-      "React",
+      "React.js",
       "Node.js",
       "Express.js",
       "LangChain",
       "Qdrant",
-      "Xenova",
+      "Xenova Transformers",
       "Gemini API",
       "unpdf"
     ],
     "features": [
-      "PDF upload",
-      "Text extraction",
-      "Vector embeddings",
-      "Semantic search",
-      "AI-powered answers"
-    ]
+      "PDF document uploads",
+      "Text extraction from PDF files",
+      "Text chunking and embedding generation",
+      "Vector storage using Qdrant",
+      "Semantic similarity search",
+      "Context-aware AI-generated answers"
+    ],
+    "liveUrl": "https://pdf-rag-chatbot-wine.vercel.app/"
   },
   {
     "id": "youtube-rag",
     "name": "YouTube RAG Chatbot",
     "category": "AI / RAG",
-    "description": "A conversational chatbot that answers questions based on YouTube video transcripts.",
+    "description": "A conversational AI chatbot that answers questions based on YouTube video transcripts using Retrieval-Augmented Generation. It retrieves relevant transcript information and uses conversational memory to provide contextual answers.",
     "technologies": [
-      "React",
+      "React.js",
       "Node.js",
       "Express.js",
       "LangChain",
       "LangGraph",
       "PostgreSQL",
       "pgvector",
-      "Xenova",
+      "Xenova Transformers",
       "Gemini API"
     ],
     "features": [
       "YouTube transcript extraction",
-      "Text embeddings",
-      "Vector similarity search",
-      "Conversational AI",
-      "Conversation memory"
-    ]
+      "Text processing and chunking",
+      "Embedding generation using Xenova",
+      "Vector storage and similarity search using PostgreSQL and pgvector",
+      "AI-powered question answering",
+      "Conversational memory using LangGraph",
+      "Context-aware responses based on video content"
+    ],
+    "liveUrl": "https://rag-ai-chat-with-yt.vercel.app"
+  },
+  {
+    "id": "mern-car-rental",
+    "name": "MERN Car Rental Management System",
+    "category": "Full Stack Web Application",
+    "description": "A full-stack car rental management application built using the MERN stack. It allows users to explore and book cars while car owners can manage their vehicle listings and bookings through an owner dashboard.",
+    "technologies": [
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "JavaScript",
+      "REST APIs",
+      "JWT Authentication"
+    ],
+    "features": [
+      "User authentication and authorization",
+      "Car listings and browsing",
+      "Car booking functionality",
+      "Owner dashboard",
+      "Add and manage car listings",
+      "Role-based access control",
+      "Backend API integration"
+    ],
+    "liveUrl": "https://car-rental-chi-livid.vercel.app/"
+  },
+  {
+    "id": "docslot",
+    "name": "DocSlot - Doctor Appointment Booking System",
+    "category": "Full Stack Web Application",
+    "description": "A multi-role healthcare appointment booking platform that connects patients, doctors, and administrators. Patients can book and manage appointments, doctors can manage their appointments, and administrators can manage doctors and oversee the platform.",
+    "technologies": [
+      "MongoDB",
+      "Mongoose",
+      "Express.js",
+      "React.js",
+      "Vite",
+      "Node.js",
+      "JavaScript",
+      "Tailwind CSS",
+      "React Router",
+      "REST APIs",
+      "JWT Authentication",
+      "Access and Refresh Tokens",
+      "bcrypt",
+      "Multer",
+      "Cloudinary"
+    ],
+    "features": [
+      "Patient, doctor, and admin dashboards",
+      "Doctor appointment booking and management",
+      "Admin doctor management",
+      "JWT-based authentication",
+      "Access and refresh token authentication",
+      "Secure password hashing using bcrypt",
+      "User profile management",
+      "Image uploads using Multer and Cloudinary",
+      "Responsive user interface"
+    ],
+    "liveUrl": "https://doctor-appointment-swart-one.vercel.app"
   }
 ]
