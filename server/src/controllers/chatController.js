@@ -4,7 +4,6 @@ export const chatWithPortfolio = async (req, res) => {
   try {
     const { query } = req.body;
 
-    // Validate user question
     if (!query || !query.trim()) {
       return res.status(400).json({
         success: false,
@@ -12,7 +11,6 @@ export const chatWithPortfolio = async (req, res) => {
       });
     }
 
-    // Get AI response
     const result = await askPortfolioQuestion(query);
 
     return res.status(200).json({

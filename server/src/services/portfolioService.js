@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 
-// Reusable function to read JSON files
+
 const readPortfolioData = async (fileName) => {
 
     const filePath = new URL(
@@ -14,7 +14,7 @@ const readPortfolioData = async (fileName) => {
 };
 
 
-// Portfolio Data Services
+
 
 export const getAbout = () => {
     return readPortfolioData("about.json");

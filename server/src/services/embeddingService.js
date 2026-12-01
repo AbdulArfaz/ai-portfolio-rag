@@ -2,7 +2,7 @@ import { pipeline } from "@xenova/transformers";
 
 let embeddingPipeline = null;
 
-// Load the embedding model only once
+
 const getEmbeddingModel = async () => {
   if (!embeddingPipeline) {
     embeddingPipeline = await pipeline(
@@ -14,7 +14,7 @@ const getEmbeddingModel = async () => {
   return embeddingPipeline;
 };
 
-// Generate embedding for a text
+
 export const generateEmbedding = async (text) => {
   try {
     const model = await getEmbeddingModel();

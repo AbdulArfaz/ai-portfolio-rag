@@ -17,7 +17,6 @@ export const ingestPortfolioData = async () => {
   try {
     const points = [];
 
-    // 1. Ingest normal portfolio data
     for (const file of DATA_FILES) {
       const filePath = new URL(`../data/${file}`, import.meta.url);
 
@@ -39,7 +38,7 @@ export const ingestPortfolioData = async () => {
       });
     }
 
-    // 2. Ingest each project separately
+
     const projectsPath = new URL(
       "../data/projects.json",
       import.meta.url
@@ -85,7 +84,7 @@ await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
   wait: true,
 });
 
-    // 3. Delete previous portfolio data
+
     await qdrantClient.delete(COLLECTION_NAME, {
       filter: {
         must: [
@@ -106,7 +105,7 @@ await qdrantClient.createPayloadIndex(COLLECTION_NAME, {
       wait: true,
     });
 
-    // 4. Insert updated documents
+
     await qdrantClient.upsert(COLLECTION_NAME, {
       wait: true,
       points,

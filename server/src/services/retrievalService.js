@@ -2,7 +2,7 @@ import { generateEmbedding } from "./embeddingService.js";
 
 const COLLECTION_NAME = "portfolio-rag";
 
-// Identify which portfolio category the visitor is asking about
+
 const detectCategory = (query) => {
   const question = query.toLowerCase();
 
@@ -35,20 +35,19 @@ const detectCategory = (query) => {
 
 export const retrievePortfolioData = async (query) => {
   try {
-    // 1. Generate query embedding
+ 
     const queryVector = await generateEmbedding(query);
 
-    // 2. Detect relevant portfolio category
+
     const category = detectCategory(query);
 
-    // 3. Prepare Qdrant search request
+
     const requestBody = {
       query: queryVector,
       limit: 8,
       with_payload: true,
     };
 
-    // 4. Apply category filter when a category is identified
     if (category) {
       requestBody.filter = {
         must: [
@@ -62,7 +61,7 @@ export const retrievePortfolioData = async (query) => {
       };
     }
 
-    // 5. Search Qdrant
+
     const response = await fetch(
       `${process.env.QDRANT_URL.replace(/\/$/, "")}/collections/${COLLECTION_NAME}/points/query`,
       {
@@ -75,7 +74,7 @@ export const retrievePortfolioData = async (query) => {
       }
     );
 
-    // 6. Handle API errors
+
     if (!response.ok) {
       const errorMessage = await response.text();
       throw new Error(`Qdrant API error: ${errorMessage}`);
@@ -83,7 +82,7 @@ export const retrievePortfolioData = async (query) => {
 
     const searchResult = await response.json();
 
-    // 7. Extract relevant information
+
     const context = searchResult.result.points.map((item) => ({
       text: item.payload.text,
       source: item.payload.source,
